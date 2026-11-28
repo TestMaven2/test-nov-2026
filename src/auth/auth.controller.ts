@@ -68,12 +68,7 @@ export class AuthController {
   @Public()
   @Post('/logout')
   @HttpCode(HttpStatus.OK)
-  logout(
-    @Req() request: express.Request,
-    @Res({ passthrough: true }) response: express.Response,
-  ): void {
-    this.service.revokeRefreshToken(request.headers.cookie);
-
+  logout(@Res({ passthrough: true }) response: express.Response): void {
     response.clearCookie('access-token');
     response.clearCookie('refresh-token');
   }

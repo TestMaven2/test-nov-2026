@@ -7,11 +7,14 @@ import {
 import { Reflector } from '@nestjs/core';
 import { UserRole } from '../../users/enums/user-role.enum';
 import { ROLES_KEY } from '../types/auth.decorators';
-import { User } from '../../users/user.entity';
+import { TokensService } from '../tokens.service';
 
 @Injectable()
 export class RolesGuard implements CanActivate {
-  constructor(private readonly reflector: Reflector) {}
+  constructor(
+    private readonly reflector: Reflector,
+    private readonly tokensService: TokensService,
+  ) {}
 
   canActivate(context: ExecutionContext): boolean {
     const requiredRoles: UserRole[] = this.reflector.getAllAndOverride<
@@ -22,13 +25,19 @@ export class RolesGuard implements CanActivate {
       return true;
     }
 
-    const request: any = context.switchToHttp().getRequest();
-    const user: User = request.user;
+    const request = context.switchToHttp().getRequest();
+    const accessToken = this.tokensService.getTokenFromCookies(
+      request.headers.cookie,
+      'access-token',
+    );
 
-    if (!user) {
-      throw new UnauthorizedException('Unauthorized');
+    if (!accessToken) {
+      throw new UnauthorizedException();
     }
 
-    return requiredRoles.includes(user.role);
+    const userRole =
+      this.tokensService.validateAccessTokenAndGetRole(accessToken);
+
+    return requiredRoles.includes(userRole);
   }
 }

@@ -1,7 +1,7 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { User } from '../users/user.entity';
-import jwt, { JwtPayload } from 'jsonwebtoken';
+import jwt from 'jsonwebtoken';
+import { UserRole } from '../users/enums/user-role.enum';
 
 @Injectable()
 export class TokensService {
@@ -13,37 +13,41 @@ export class TokensService {
     this.refreshSecret = this.configService.getOrThrow('JWT_REFRESH_SECRET');
   }
 
-  generateAccessToken(user: User): string {
-    return jwt.sign({ email: user.email }, this.accessSecret, {
+  generateAccessToken(userRole: UserRole): string {
+    return jwt.sign({ role: userRole }, this.accessSecret, {
       expiresIn: '15m',
     });
   }
 
-  generateRefreshToken(user: User): string {
-    return jwt.sign({ email: user.email }, this.refreshSecret, {
+  generateRefreshToken(userRole: UserRole): string {
+    return jwt.sign({ role: userRole }, this.refreshSecret, {
       expiresIn: '12h',
     });
   }
 
-  private validateTokenAndGetEmail(token: string, secret: string): string {
-    const payload: string | JwtPayload = jwt.verify(token, secret);
+  isUserRole(value: unknown): value is UserRole {
+    return Object.values(UserRole).includes(value as UserRole);
+  }
+
+  validateTokenAndGetRole(token: string, secret: string): UserRole {
+    const payload = jwt.verify(token, secret);
     if (
       payload !== null &&
       typeof payload === 'object' &&
-      'email' in payload &&
-      typeof payload.email === 'string'
+      'role' in payload &&
+      this.isUserRole(payload.role)
     ) {
-      return payload.email;
+      return payload.role;
     }
-    throw new UnauthorizedException('Token is invalid');
+    throw new UnauthorizedException();
   }
 
-  validateAccessTokenAndGetEmail(accessToken: string): string {
-    return this.validateTokenAndGetEmail(accessToken, this.accessSecret);
+  validateAccessTokenAndGetRole(accessToken: string): UserRole {
+    return this.validateTokenAndGetRole(accessToken, this.accessSecret);
   }
 
-  validateRefreshTokenAndGetEmail(refreshToken: string): string {
-    return this.validateTokenAndGetEmail(refreshToken, this.refreshSecret);
+  validateRefreshTokenAndGetRole(refreshToken: string): UserRole {
+    return this.validateTokenAndGetRole(refreshToken, this.refreshSecret);
   }
 
   getTokenFromCookies(
