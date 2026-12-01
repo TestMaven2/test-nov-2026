@@ -35,7 +35,9 @@ export class AuthGuard implements CanActivate {
       throw new UnauthorizedException();
     }
 
-    this.tokensService.validateAccessTokenAndGetRole(accessToken);
+    const userRole =
+      this.tokensService.validateAccessTokenAndGetRole(accessToken);
+    request.user = { role: userRole };
     return true;
   }
 }

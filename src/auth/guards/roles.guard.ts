@@ -26,17 +26,16 @@ export class RolesGuard implements CanActivate {
     }
 
     const request = context.switchToHttp().getRequest();
-    const accessToken = this.tokensService.getTokenFromCookies(
-      request.headers.cookie,
-      'access-token',
-    );
+    // const accessToken = this.tokensService.getTokenFromCookies(
+    //   request.headers.cookie,
+    //   'access-token',
+    // );
+    //
+    // if (!accessToken) {
+    //   throw new UnauthorizedException();
+    // }
 
-    if (!accessToken) {
-      throw new UnauthorizedException();
-    }
-
-    const userRole =
-      this.tokensService.validateAccessTokenAndGetRole(accessToken);
+    const userRole = request.user.role;
 
     return requiredRoles.includes(userRole);
   }
