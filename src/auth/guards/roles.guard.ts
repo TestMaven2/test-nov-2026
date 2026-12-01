@@ -2,18 +2,15 @@ import {
   CanActivate,
   ExecutionContext,
   Injectable,
-  UnauthorizedException,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { UserRole } from '../../users/enums/user-role.enum';
 import { ROLES_KEY } from '../types/auth.decorators';
-import { TokensService } from '../tokens.service';
 
 @Injectable()
 export class RolesGuard implements CanActivate {
   constructor(
     private readonly reflector: Reflector,
-    private readonly tokensService: TokensService,
   ) {}
 
   canActivate(context: ExecutionContext): boolean {
@@ -26,14 +23,6 @@ export class RolesGuard implements CanActivate {
     }
 
     const request = context.switchToHttp().getRequest();
-    // const accessToken = this.tokensService.getTokenFromCookies(
-    //   request.headers.cookie,
-    //   'access-token',
-    // );
-    //
-    // if (!accessToken) {
-    //   throw new UnauthorizedException();
-    // }
 
     const userRole = request.user.role;
 

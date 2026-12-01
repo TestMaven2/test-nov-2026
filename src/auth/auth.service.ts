@@ -2,7 +2,7 @@ import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { User } from '../users/user.entity';
 import { UsersService } from '../users/users.service';
 import * as bcrypt from 'bcrypt';
-import { TokensService } from './tokens.service';
+import { TokensService } from '../tokens/tokens.service';
 import { LoginRequestDto } from './dto/login-request.dto';
 import { TokenResponseDto } from './dto/token-response.dto';
 

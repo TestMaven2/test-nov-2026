@@ -6,7 +6,7 @@ import {
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { IS_PUBLIC_KEY } from '../types/auth.decorators';
-import { TokensService } from '../tokens.service';
+import { TokensService } from '../../tokens/tokens.service';
 
 @Injectable()
 export class AuthGuard implements CanActivate {

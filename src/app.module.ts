@@ -8,6 +8,8 @@ import { APP_GUARD } from '@nestjs/core';
 import { AuthGuard } from './auth/guards/auth.guard';
 import { RolesGuard } from './auth/guards/roles.guard';
 import { ConfigModule } from '@nestjs/config';
+import { EmailModule } from './email/email.module';
+import { TokensModule } from './tokens/tokens.module';
 
 @Module({
   imports: [
@@ -15,6 +17,8 @@ import { ConfigModule } from '@nestjs/config';
     CarsModule,
     PoliciesModule,
     AuthModule,
+    EmailModule,
+    TokensModule,
     TypeOrmModule.forRoot({
       type: 'postgres',
       host: 'localhost',
