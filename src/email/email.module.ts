@@ -1,12 +1,14 @@
 import { Module } from '@nestjs/common';
 import { EmailService } from './email.service';
-import { MailerModule } from '@nestjs-modules/mailer';
+import { MailerModule } from '@nestjs-modules/mailer/dist/mailer.module';
 import { ConfigService } from '@nestjs/config';
 import { TokensModule } from '../tokens/tokens.module';
 
 @Module({
   providers: [EmailService],
+  exports: [EmailService],
   imports: [
+    TokensModule,
     MailerModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => ({
@@ -27,8 +29,6 @@ import { TokensModule } from '../tokens/tokens.module';
         },
       }),
     }),
-    TokensModule,
   ],
-  exports: [EmailService],
 })
 export class EmailModule {}

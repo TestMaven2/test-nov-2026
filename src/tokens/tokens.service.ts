@@ -32,7 +32,7 @@ export class TokensService {
       return payload.userId;
     }
     throw new RegistrationException(
-      'Confirmation error. Please register again'
+      'Confirmation error. Please register again.'
     );
   }
 

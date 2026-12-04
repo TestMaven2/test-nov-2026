@@ -126,8 +126,12 @@ export class UsersService {
   }
 
   async register(registrationDto: UserSaveDto): Promise<void> {
-    const email: string = registrationDto.email;
-    let user: User | null = await this.repository.findByEmail(email);
+    // 1. Пользователя нет в БД.
+    // 2. Пользователь есть в БД, active: false.
+    // 3. Пользователь есть в БД, active: true.
+
+    const email = registrationDto.email;
+    let user = await this.repository.findByEmail(email);
 
     if (!user) {
       user = new User();
@@ -142,7 +146,6 @@ export class UsersService {
     user.name = registrationDto.name;
 
     await this.repository.save(user);
-
     await this.emailService.sendConfirmationEmail(user);
   }
 
