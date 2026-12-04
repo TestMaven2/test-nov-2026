@@ -10,6 +10,7 @@ import { RolesGuard } from './auth/guards/roles.guard';
 import { ConfigModule } from '@nestjs/config';
 import { EmailModule } from './email/email.module';
 import { TokensModule } from './tokens/tokens.module';
+import { AiModule } from './ai/ai.module';
 
 @Module({
   imports: [
@@ -19,6 +20,7 @@ import { TokensModule } from './tokens/tokens.module';
     AuthModule,
     EmailModule,
     TokensModule,
+    AiModule,
     TypeOrmModule.forRoot({
       type: 'postgres',
       host: 'localhost',
