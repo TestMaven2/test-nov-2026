@@ -13,12 +13,12 @@ import express from 'express';
 import { Public } from './types/auth.decorators';
 import { TokenResponseDto } from './dto/token-response.dto';
 
-@Controller('/auth')
+@Controller('auth')
 export class AuthController {
   constructor(private readonly service: AuthService) {}
 
   @Public()
-  @Post('/login')
+  @Post('login')
   @HttpCode(HttpStatus.OK)
   async login(
     @Body() loginDto: LoginRequestDto,
@@ -33,7 +33,7 @@ export class AuthController {
   }
 
   @Public()
-  @Post('/refresh')
+  @Post('refresh')
   @HttpCode(HttpStatus.OK)
   async refresh(
     @Req() request: express.Request,
@@ -66,7 +66,7 @@ export class AuthController {
   }
 
   @Public()
-  @Post('/logout')
+  @Post('logout')
   @HttpCode(HttpStatus.OK)
   logout(@Res({ passthrough: true }) response: express.Response): void {
     response.clearCookie('access-token');

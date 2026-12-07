@@ -1,14 +1,14 @@
 import { Injectable } from '@nestjs/common';
 import { AiChatRequestDto } from './dto/ai-chat-request.dto';
 import { GeminiClient } from './clients/gemini.client';
-import { OpenAiClient } from './clients/openai.client';
 import { ConfigService } from '@nestjs/config';
 import { ConfigurationException } from '../exceptions/types/configuration.exception';
+import { OpenAiClient } from './clients/openai.client';
 
 @Injectable()
 export class AiService {
   private readonly primaryGenerationProvider: string;
-  
+
   constructor(
     private readonly geminiClient: GeminiClient,
     private readonly openAiClient: OpenAiClient,
@@ -27,7 +27,7 @@ export class AiService {
         return this.geminiClient.generateContent(chatRequestDto.message);
       default:
         throw new ConfigurationException(
-          `${this.primaryGenerationProvider} AI provider is not supported`
+          `${this.primaryGenerationProvider} AI provider is not supported`,
         );
     }
   }

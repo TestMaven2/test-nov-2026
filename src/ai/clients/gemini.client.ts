@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
+import { GoogleGenAI } from '@google/genai';
 import { ConfigService } from '@nestjs/config';
-import { GenerateContentResponse, GoogleGenAI } from '@google/genai';
 import { AiResponseGenerationException } from '../../exceptions/types/ai-response-generation.exception';
 
 @Injectable()
@@ -12,22 +12,21 @@ export class GeminiClient {
     this.ai = new GoogleGenAI({
       apiKey: this.configService.getOrThrow('GEMINI_API_KEY'),
     });
-
+    
     this.generationModel = this.configService.getOrThrow(
       'GEMINI_GENERATION_MODEL',
     );
   }
 
   async generateContent(request: string): Promise<string> {
-    const response: GenerateContentResponse =
-      await this.ai.models.generateContent({
-        model: this.generationModel,
-        contents: request,
-      });
+    const response = await this.ai.models.generateContent({
+      model: this.generationModel,
+      contents: request,
+    });
 
     if (!response.text) {
       throw new AiResponseGenerationException(
-        'Could not receive Gemini AI response'
+        'Could not receive Gemini AI response',
       );
     }
 
