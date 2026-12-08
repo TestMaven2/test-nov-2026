@@ -1,14 +1,11 @@
 import { Module } from '@nestjs/common';
-import { VectorStorageService } from './vector-storage.service';
+import { GoogleGenerativeAIEmbeddings } from '@langchain/google-genai';
 import { ConfigService } from '@nestjs/config';
 import { QdrantClient } from '@qdrant/js-client-rest';
 import { QdrantVectorStore } from '@langchain/qdrant';
-import { GoogleGenerativeAIEmbeddings } from '@langchain/google-genai';
+import { VectorStorageService } from './vector-storage.service';
 
-// Вариант для OpenAI
-// import { OpenAIEmbeddings } from '@langchain/openai';
-
-// Вариант для Gemini
+// Вариант для Google (Gemini)
 @Module({
   providers: [
     VectorStorageService,
@@ -43,11 +40,7 @@ import { GoogleGenerativeAIEmbeddings } from '@langchain/google-genai';
           collectionName: config.getOrThrow('KNOWLEDGE_DB_COLLECTION_NAME'),
         });
       },
-      inject: [
-        QdrantClient,
-        GoogleGenerativeAIEmbeddings,
-        ConfigService,
-      ],
+      inject: [QdrantClient, GoogleGenerativeAIEmbeddings, ConfigService],
     },
   ],
   exports: [VectorStorageService],

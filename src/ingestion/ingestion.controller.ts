@@ -1,11 +1,7 @@
-import {
-  Body,
-  Controller,
-  Post,
-} from '@nestjs/common';
-import { Public } from '../auth/types/auth.decorators';
-import { IngestionService } from './ingestion.service';
+import { Body, Controller, Post } from '@nestjs/common';
 import { IngestDocumentDto } from './dto/ingest-document.dto';
+import { IngestionService } from './ingestion.service';
+import { Public } from '../auth/types/auth.decorators';
 
 @Controller('ingestion')
 export class IngestionController {
