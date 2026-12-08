@@ -1,7 +1,13 @@
-import { Body, Controller, Post } from '@nestjs/common';
-import { IngestDocumentDto } from './dto/ingest-document.dto';
+import {
+  Controller,
+  Post,
+  UploadedFile,
+  UseInterceptors,
+} from '@nestjs/common';
 import { IngestionService } from './ingestion.service';
 import { Public } from '../auth/types/auth.decorators';
+import { FileInterceptor } from '@nestjs/platform-express';
+import 'multer';
 
 @Controller('ingestion')
 export class IngestionController {
@@ -9,7 +15,8 @@ export class IngestionController {
 
   @Public()
   @Post()
-  async upload(@Body() ingestDocumentDto: IngestDocumentDto): Promise<void> {
-    await this.service.ingest(ingestDocumentDto);
+  @UseInterceptors(FileInterceptor('file'))
+  async upload(@UploadedFile() file: Express.Multer.File): Promise<void> {
+    await this.service.ingest(file);
   }
 }
