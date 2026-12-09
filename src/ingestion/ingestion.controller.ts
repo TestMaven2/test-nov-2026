@@ -1,9 +1,4 @@
-import {
-  Controller,
-  Post,
-  UploadedFile,
-  UseInterceptors,
-} from '@nestjs/common';
+import { Controller, Post, UploadedFile, UseInterceptors } from '@nestjs/common';
 import { IngestionService } from './ingestion.service';
 import { Public } from '../auth/types/auth.decorators';
 import { FileInterceptor } from '@nestjs/platform-express';

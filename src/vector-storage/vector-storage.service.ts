@@ -12,6 +12,6 @@ export class VectorStorageService {
   }
 
   private mapTextsToDocuments(texts: string[]): Document[] {
-    return texts.map((t: string): Document => new Document({ pageContent: t}));
+    return texts.map(t => new Document({ pageContent: t }));
   }
 }

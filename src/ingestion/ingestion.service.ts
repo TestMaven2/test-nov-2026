@@ -15,13 +15,13 @@ export class IngestionService {
 
   async ingest(file: Express.Multer.File): Promise<void> {
     // прочитать текст из переданного файла
-    const text: string = this.txtExtractor.extract(file.buffer);
+    const text = this.txtExtractor.extract(file.buffer);
 
     // очистить файл от мусора (лишние пробелы)
-    const cleanedText: string = this.cleanService.cleanText(text);
+    const cleanedText = this.cleanService.cleanText(text);
 
     // разбить очищенный текст на чанки (пока заглушка)
-    const chunks: string[] = this.chunkingService.getChunks(cleanedText);
+    const chunks = this.chunkingService.getChunks(cleanedText);
 
     // полученные чанки передать в storageService для сохранения в БД
     await this.storageService.saveToDb(chunks);
