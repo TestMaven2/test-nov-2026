@@ -21,7 +21,7 @@ export class IngestionService {
     const cleanedText = this.cleanService.cleanText(text);
 
     // разбить очищенный текст на чанки (пока заглушка)
-    const chunks = this.chunkingService.getChunks(cleanedText);
+    const chunks = this.chunkingService.chunkBySizeWithOverlap(cleanedText);
 
     // полученные чанки передать в storageService для сохранения в БД
     await this.storageService.saveToDb(chunks);
