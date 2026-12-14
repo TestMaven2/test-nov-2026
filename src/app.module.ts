@@ -13,6 +13,7 @@ import { TokensModule } from './tokens/tokens.module';
 import { AiModule } from './ai/ai.module';
 import { VectorStorageModule } from './vector-storage/vector-storage.module';
 import { IngestionModule } from './ingestion/ingestion.module';
+import { ChatModule } from './chat/chat.module';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { IngestionModule } from './ingestion/ingestion.module';
     AiModule,
     VectorStorageModule,
     IngestionModule,
+    ChatModule,
     TypeOrmModule.forRoot({
       type: 'postgres',
       host: 'localhost',

@@ -1,5 +1,4 @@
 import { Injectable } from '@nestjs/common';
-import { AiChatRequestDto } from './dto/ai-chat-request.dto';
 import { GeminiClient } from './clients/gemini.client';
 import { ConfigService } from '@nestjs/config';
 import { ConfigurationException } from '../exceptions/types/configuration.exception';
@@ -19,12 +18,12 @@ export class AiService {
     );
   }
 
-  async generateResponse(chatRequestDto: AiChatRequestDto): Promise<string> {
+  async generateResponse(message: string): Promise<string> {
     switch (this.primaryGenerationProvider) {
       case 'openai':
-        return this.openAiClient.generateContent(chatRequestDto.message);
+        return this.openAiClient.generateContent(message);
       case 'google':
-        return this.geminiClient.generateContent(chatRequestDto.message);
+        return this.geminiClient.generateContent(message);
       default:
         throw new ConfigurationException(
           `${this.primaryGenerationProvider} AI provider is not supported`,
