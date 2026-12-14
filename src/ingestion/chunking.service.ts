@@ -15,15 +15,15 @@ export class ChunkingService {
   }
 
   chunkBySize(text: string): string[] {
-    const chunkSize: number = this.getChunkSize();
+    const chunkSize = this.getChunkSize();
 
     const result: string[] = [];
-    const allWords: string[] = text.split(/\s+/);
-    let start: number = 0;
+    const allWords = text.split(/\s+/);
+    let start = 0;
 
     while (start < allWords.length) {
-      const end: number = start + chunkSize;
-      const chunk: string = allWords.slice(start, end).join(' ').trim();
+      const end = start + chunkSize;
+      const chunk = allWords.slice(start, end).join(' ').trim();
       result.push(chunk);
       start = end;
     }
@@ -32,16 +32,16 @@ export class ChunkingService {
   }
 
   chunkBySizeWithOverlap(text: string): string[] {
-    const chunkSize: number = this.getChunkSize();
-    const overlap: number = this.getOverlap(chunkSize);
+    const chunkSize = this.getChunkSize();
+    const overlap = this.getOverlap(chunkSize);
 
     const result: string[] = [];
-    const allWords: string[] = text.split(/\s+/);
-    let start: number = 0;
+    const allWords = text.split(/\s+/);
+    let start = 0;
 
     while (start < allWords.length) {
-      const end: number = start + chunkSize;
-      const chunk: string = allWords.slice(start, end).join(' ').trim();
+      const end = start + chunkSize;
+      const chunk = allWords.slice(start, end).join(' ').trim();
       result.push(chunk);
       start = end - overlap;
     }
@@ -50,33 +50,33 @@ export class ChunkingService {
   }
 
   private getChunkSize(): number {
-    const chunkSize: number = Number(
-      this.configService.getOrThrow('CHUNK_SIZE_IN_WORDS'),
+    const chunkSize = Number(
+      this.configService.getOrThrow('CHUNK_SIZE_IN_WORDS')
     );
 
     if (chunkSize < 1) {
       throw new ConfigurationException(
-        'CHUNK_SIZE should be greater than zero',
+        'CHUNK_SIZE_IN_WORDS should be greater than zero',
       );
     }
 
     return chunkSize;
   }
-
+  
   private getOverlap(chunkSize: number): number {
-    const overlap: number = Number(
+    const overlap = Number(
       this.configService.getOrThrow('CHUNK_OVERLAP_IN_WORDS'),
     );
 
     if (overlap < 1) {
       throw new ConfigurationException(
-        'Env CHUNK_OVERLAP_IN_WORDS value should be greater than zero',
+        'CHUNK_OVERLAP_IN_WORDS should be greater than zero',
       );
     }
 
     if (overlap >= chunkSize) {
       throw new ConfigurationException(
-        'Env CHUNK_OVERLAP_IN_WORDS value should be less than CHUNK_SIZE',
+        'CHUNK_OVERLAP_IN_WORDS should be less than CHUNK_SIZE_IN_WORDS',
       );
     }
 

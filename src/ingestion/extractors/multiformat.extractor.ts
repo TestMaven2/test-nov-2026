@@ -14,7 +14,6 @@ export class MultiformatExtractor {
 
   async extract(file: Express.Multer.File): Promise<string> {
     switch (file.mimetype) {
-      case 'text/markdown':
       case 'text/plain':
         return this.txtExtractor.extract(file.buffer);
       case 'application/pdf':
@@ -22,9 +21,7 @@ export class MultiformatExtractor {
       case 'application/vnd.openxmlformats-officedocument.wordprocessingml.document':
         return this.docxExtractor.extract(file.buffer);
       default:
-        throw new UnsupportedFileFormatException(
-          `${file.mimetype} format is not supported`,
-        );
+        throw new UnsupportedFileFormatException(file.mimetype);
     }
   }
 }
