@@ -15,9 +15,8 @@ export class VectorStorageService {
     this.topKValue = Number(this.configService.getOrThrow('TOP_K_VALUE'));
   }
 
-  async saveToDb(texts: string[]): Promise<void> {
-    const documents: Document[] = this.mapTextsToDocuments(texts);
-    await this.vectorStore.addDocuments(documents);
+  async saveToDb(chunks: Document[]): Promise<void> {
+    await this.vectorStore.addDocuments(chunks);
   }
 
   async getRelevantChunks(request: string): Promise<string[]> {
@@ -26,10 +25,6 @@ export class VectorStorageService {
       this.topKValue,
     );
     return this.mapDocumentsToTexts(result);
-  }
-
-  private mapTextsToDocuments(texts: string[]): Document[] {
-    return texts.map(t => new Document({ pageContent: t }));
   }
 
   private mapDocumentsToTexts(documents: DocumentInterface[]): string[] {
