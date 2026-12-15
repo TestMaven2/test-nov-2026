@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import { Document } from 'langchain';
 import { QdrantVectorStore } from '@langchain/qdrant';
-import { ConfigService } from '@nestjs/config';
+import { Document } from 'langchain';
 import { DocumentInterface } from '@langchain/core/documents';
+import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class VectorStorageService {
@@ -29,7 +29,7 @@ export class VectorStorageService {
   }
 
   private mapTextsToDocuments(texts: string[]): Document[] {
-    return texts.map((t: string): Document => new Document({ pageContent: t }));
+    return texts.map(t => new Document({ pageContent: t }));
   }
 
   private mapDocumentsToTexts(documents: DocumentInterface[]): string[] {

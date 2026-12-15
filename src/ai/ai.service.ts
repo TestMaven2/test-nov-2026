@@ -18,12 +18,12 @@ export class AiService {
     );
   }
 
-  async generateResponse(message: string): Promise<string> {
+  async generateResponse(prompt: string): Promise<string> {
     switch (this.primaryGenerationProvider) {
       case 'openai':
-        return this.openAiClient.generateContent(message);
+        return this.openAiClient.generateContent(prompt);
       case 'google':
-        return this.geminiClient.generateContent(message);
+        return this.geminiClient.generateContent(prompt);
       default:
         throw new ConfigurationException(
           `${this.primaryGenerationProvider} AI provider is not supported`,
