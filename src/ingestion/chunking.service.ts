@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { ConfigurationException } from '../exceptions/types/configuration.exception';
 import { Document } from 'langchain';
+import { IngestDocumentDto } from './dto/ingest-document.dto';
 
 @Injectable()
 export class ChunkingService {
@@ -32,7 +33,11 @@ export class ChunkingService {
     return result;
   }
 
-  chunkBySizeWithOverlap(texts: string[], fileName: string): Document[] {
+  chunkBySizeWithOverlap(
+    texts: string[],
+    fileName: string,
+    ingestDocumentDto: IngestDocumentDto,
+  ): Document[] {
     const chunks: Document[] = [];
 
     for (let i: number = 0; i < texts.length; i++) {
@@ -45,14 +50,32 @@ export class ChunkingService {
       const textParts = this.chunkOneTextBySizeWithOverlap(currentText);
 
       for (const textPart of textParts) {
-        const chunk = new Document({ pageContent: textPart });
-        chunk.metadata.docTitle = fileName;
-        chunk.metadata.page = i + 1;
+        const chunk: Document = this.createDocument(
+          textPart,
+          fileName,
+          i + 1,
+          ingestDocumentDto,
+        );
         chunks.push(chunk);
       }
     }
 
     return chunks;
+  }
+
+  private createDocument(
+    text: string,
+    fileName: string,
+    pageNumber: number,
+    ingestDocumentDto: IngestDocumentDto,
+  ): Document {
+    const chunk: Document = new Document({ pageContent: text });
+    chunk.metadata.docTitle = fileName;
+    chunk.metadata.page = pageNumber;
+    chunk.metadata.insuranceType = ingestDocumentDto.insuranceType;
+    chunk.metadata.departments = ingestDocumentDto.departments;
+    chunk.metadata.language = ingestDocumentDto.language;
+    return chunk;
   }
 
   chunkOneTextBySizeWithOverlap(text: string): string[] {
@@ -75,7 +98,7 @@ export class ChunkingService {
 
   private getChunkSize(): number {
     const chunkSize = Number(
-      this.configService.getOrThrow('CHUNK_SIZE_IN_WORDS')
+      this.configService.getOrThrow('CHUNK_SIZE_IN_WORDS'),
     );
 
     if (chunkSize < 1) {
@@ -86,7 +109,7 @@ export class ChunkingService {
 
     return chunkSize;
   }
-  
+
   private getOverlap(chunkSize: number): number {
     const overlap = Number(
       this.configService.getOrThrow('CHUNK_OVERLAP_IN_WORDS'),
