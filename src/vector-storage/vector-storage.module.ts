@@ -4,11 +4,13 @@ import { ConfigService } from '@nestjs/config';
 import { QdrantClient } from '@qdrant/js-client-rest';
 import { QdrantVectorStore } from '@langchain/qdrant';
 import { VectorStorageService } from './vector-storage.service';
+import { FilterService } from './filter.service';
 
 // Вариант для Google (Gemini)
 @Module({
   providers: [
     VectorStorageService,
+    FilterService,
     {
       provide: GoogleGenerativeAIEmbeddings,
       useFactory: (configService: ConfigService) => {
