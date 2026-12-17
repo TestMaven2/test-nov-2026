@@ -36,18 +36,19 @@ export class ChunkingService {
     const chunks: Document[] = [];
 
     for (let i: number = 0; i < texts.length; i++) {
-      const currentText: string = texts[i];
+      const currentText = texts[i];
 
-      if (currentText && currentText.trim() !== '') {
-        const textParts: string[] =
-          this.chunkOneTextBySizeWithOverlap(currentText);
+      if (!currentText || currentText.trim() === '') {
+        continue;
+      }
 
-        for (const textPart of textParts) {
-          const chunk: Document = new Document({ pageContent: textPart });
-          chunk.metadata.docTitle = fileName;
-          chunk.metadata.page = i + 1;
-          chunks.push(chunk);
-        }
+      const textParts = this.chunkOneTextBySizeWithOverlap(currentText);
+
+      for (const textPart of textParts) {
+        const chunk = new Document({ pageContent: textPart });
+        chunk.metadata.docTitle = fileName;
+        chunk.metadata.page = i + 1;
+        chunks.push(chunk);
       }
     }
 
@@ -74,7 +75,7 @@ export class ChunkingService {
 
   private getChunkSize(): number {
     const chunkSize = Number(
-      this.configService.getOrThrow('CHUNK_SIZE_IN_WORDS'),
+      this.configService.getOrThrow('CHUNK_SIZE_IN_WORDS')
     );
 
     if (chunkSize < 1) {
@@ -85,7 +86,7 @@ export class ChunkingService {
 
     return chunkSize;
   }
-
+  
   private getOverlap(chunkSize: number): number {
     const overlap = Number(
       this.configService.getOrThrow('CHUNK_OVERLAP_IN_WORDS'),

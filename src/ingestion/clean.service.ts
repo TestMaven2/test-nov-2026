@@ -3,7 +3,7 @@ import { Injectable } from '@nestjs/common';
 @Injectable()
 export class CleanService {
   cleanTexts(texts: string[]): string[] {
-    return texts.map((t: string): string => this.cleanText(t));
+    return texts.map(t => this.cleanText(t));
   }
 
   private cleanText(text: string): string {

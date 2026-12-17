@@ -15,9 +15,9 @@ export class ChatService {
     console.log('Question:');
     console.log(request + '\n');
     console.log('Relevant chunks:' + '\n');
-    relevantChunks.forEach((c) => console.log(c + '\n'));
+    relevantChunks.forEach(c => console.log(c + '\n'));
 
-    const prompt: string = this.createPrompt(relevantChunks, request);
+    const prompt = this.createPrompt(relevantChunks, request);
 
     console.log('\nCreated prompt:\n');
     console.log(prompt + '\n');
@@ -27,7 +27,7 @@ export class ChatService {
     console.log('\nAI response:\n');
     console.log(response + '\n');
 
-    return response
+    return response;
   }
 
   private createPrompt(chunks: string[], request: string): string {
